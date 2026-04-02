@@ -19,6 +19,10 @@ public class DataPopulator implements CommandLineRunner {
     }
 
     public void populateUserRepository(){
-        userRepository.save(User.builder().id(1).firstName("user1").lastName("sample").designation("sample").build()).subscribe();
+        userRepository.saveAll(List.of(User.builder().firstName("gokul").lastName("karunaharan").designation("intern").build(),
+                User.builder().firstName("mohammed").lastName("mahshoq").designation("intern").build(),
+                User.builder().firstName("ajay").lastName("krishna").designation("student").build(),
+                User.builder().firstName("abinesh").lastName("ravichandran").designation("trainee").build(),
+                User.builder().firstName("gunal").lastName("kashwath").designation("singleDesignation").build())).subscribe();
     }
 }

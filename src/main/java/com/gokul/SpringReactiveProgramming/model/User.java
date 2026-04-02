@@ -10,7 +10,7 @@ import org.springframework.data.relational.core.mapping.Table;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table("USER")
+@Table("USERR")
 public class User {
     @Id
     private Integer id;
