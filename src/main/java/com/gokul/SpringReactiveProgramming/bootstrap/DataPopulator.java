@@ -20,13 +20,9 @@ public class DataPopulator implements CommandLineRunner {
     }
 
     public void populateUserRepository(){
-        userRepository.count().subscribe(count -> {
-            if (count == 0) {
-                userRepository.saveAll(List.of(
-                        User.builder().id(1).firstName("user1").lastName("sample").designation("sample").build(),
-                        User.builder().id(2).firstName("user2").lastName("sample").designation("sample").build()
-                        )).subscribe();
-                System.out.println("element added - count -> "+count);
+        userRepository.count().subscribe(count->{
+            if(count == 0){
+                userRepository.saveAll(List.of(User.builder().id(1).firstName("user1").lastName("sample").designation("sample").build())).subscribe();
             }
         });
     }
