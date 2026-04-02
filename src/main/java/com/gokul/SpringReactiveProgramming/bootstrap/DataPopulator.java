@@ -16,14 +16,9 @@ public class DataPopulator implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         populateUserRepository();
-
     }
 
     public void populateUserRepository(){
-        userRepository.count().subscribe(count->{
-            if(count == 0){
-                userRepository.saveAll(List.of(User.builder().id(1).firstName("user1").lastName("sample").designation("sample").build())).subscribe();
-            }
-        });
+        userRepository.save(User.builder().id(1).firstName("user1").lastName("sample").designation("sample").build()).subscribe();
     }
 }
